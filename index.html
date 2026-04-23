@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMNISCIENT | Tactical Cyber Suite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-black: #020204;
+            --panel-bg: #0a0b10;
+            --neon-blue: #00d4ff;
+            --neon-purple: #9d00ff;
+            --critical: #ff003c;
+            --online: #00ff9d;
+            --text-primary: #e0e0e6;
+            --text-secondary: #71717a;
+            --border-glow: rgba(0, 212, 255, 0.15);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-primary);
+            background-image: 
+                linear-gradient(rgba(18, 18, 24, 0.8) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(18, 18, 24, 0.8) 1px, transparent 1px);
+            background-size: 30px 30px;
+            min-height: 100vh;
+        }
+
+        /* TOP NAVIGATION BAR */
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(10, 11, 16, 0.95);
+            border-bottom: 1px solid #1e1e26;
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            letter-spacing: 5px;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sys-status {
+            font-size: 0.75rem;
+            color: var(--online);
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--online);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--online);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        /* MAIN LAYOUT */
+        .main-content {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        /* TACTICAL MODULE CARDS */
+        .module-card {
+            background: var(--panel-bg);
+            border: 1px solid #1e1e26;
+            padding: 30px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .module-card:hover {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px var(--border-glow);
+        }
+
+        .module-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--neon-blue);
+        }
+
+        .module-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+        }
+
+        /* FORMS */
+        input[type="text"], input[type="file"] {
+            width: 100%;
+            background: #020204;
+            border: 1px solid #1e1e26;
+            padding: 14px;
+            color: white;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--neon-purple);
+        }
+
+        .btn-execute {
+            width: 100%;
+            background: linear-gradient(45deg, #1e1e26, #0a0b10);
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 12px;
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-execute:hover {
+            background: var(--neon-blue);
+            color: var(--bg-black);
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        /* RESULTS SECTION */
+        .results-panel {
+            margin-top: 40px;
+            background: var(--panel-bg);
+            border-left: 4px solid var(--neon-blue);
+            padding: 40px;
+        }
+
+        .data-header {
+            border-bottom: 1px solid #1e1e26;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            font-family: 'Fira Code', monospace;
+            padding: 5px 15px;
+            font-size: 0.7rem;
+            border: 1px solid #1e1e26;
+            margin-right: 10px;
+        }
+
+        .critical { color: var(--critical); border-color: var(--critical); }
+        .success { color: var(--online); border-color: var(--online); }
+        .info { color: var(--neon-blue); border-color: var(--neon-blue); }
+
+        /* TERMINAL VIEW */
+        .terminal {
+            background: #000;
+            padding: 20px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            line-height: 1.6;
+            color: #a1a1aa;
+            border: 1px solid #1e1e26;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .line { margin-bottom: 5px; }
+        .prompt { color: var(--neon-purple); margin-right: 10px; }
+
+        /* RESPONSIVE PORTS */
+        .port-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .port-box {
+            background: rgba(0, 212, 255, 0.05);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            padding: 15px;
+            text-align: center;
+        }
+
+        .port-num { display: block; font-size: 1.2rem; font-weight: 700; color: white; }
+        .port-label { font-size: 0.6rem; color: var(--neon-blue); }
+
+    </style>
+</head>
+
+<body>
+
+<nav class="nav-bar">
+    <div class="brand">
+        <h1>OMNISCIENT</h1>
+    </div>
+    <div class="sys-status">
+        <div class="status-dot"></div>
+        SYSTEM CORE: OPERATIONAL
+    </div>
+</nav>
+
+<div class="main-content">
+    <div class="grid-container">
+
+        <div class="module-card">
+            <h3>Log Analysis</h3>
+            <p class="module-desc">Analyze authentication flows and detect lateral movement patterns.</p>
+            <form method="POST" enctype="multipart/form-data">
+                <input type="file" name="logfile" required>
+                <button name="action" value="log" class="btn-execute">Process Logs</button>
+            </form>
+        </div>
+
+        <div class="module-card">
+            <h3>Packet Analysis</h3>
+            <p class="module-desc">Inspect raw network traffic for signature-based threat detection.</p>
+            <form method="POST" enctype="multipart/form-data">
+                <input type="file" name="packetfile" required>
+                <button name="action" value="packet" class="btn-execute">Analyze Streams</button>
+            </form>
+        </div>
+
+        <div class="module-card">
+            <h3>Network Reconnaissance</h3>
+            <p class="module-desc">Map target attack surface through port and service discovery.</p>
+            <form method="POST">
+                <input type="text" name="ip" placeholder="Target Hostname/IP" required>
+                <button name="action" value="scan" class="btn-execute">Run Discovery</button>
+            </form>
+        </div>
+
+        <div class="module-card">
+            <h3>Threat Intelligence</h3>
+            <p class="module-desc">Sync with global OSINT feeds for real-time IoC correlation.</p>
+            <form method="POST">
+                <input type="text" name="url" placeholder="Intelligence Source URL" required>
+                <button name="action" value="threat" class="btn-execute">Ingest Feed</button>
+            </form>
+        </div>
+
+    </div>
+
+    {% if result %}
+    <div class="results-panel">
+        
+        {% if result.type == "log" %}
+            <div class="data-header">
+                <h2 style="margin: 0; font-size: 1.2rem; letter-spacing: 1px;">MODULE: LOG_FORENSICS_ENGINE</h2>
+            </div>
+            <div style="margin-bottom: 25px;">
+                <span class="badge info">TOTAL_LOGS: {{ result.total }}</span>
+                <span class="badge critical">FAILURES: {{ result.failed_count }}</span>
+                <span class="badge success">AUTHORIZED: {{ result.success_count }}</span>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <h4 style="font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase;">Flagged Source IPs</h4>
+                    <div class="terminal" style="height: 200px;">
+                        {% for ip in result.suspicious_ips %}
+                            <div class="line"><span class="prompt">!</span> {{ ip }}</div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div>
+                    <h4 style="font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase;">Auth Violations</h4>
+                    <div class="terminal" style="height: 200px;">
+                        {% for ip in result.brute_force_ips %}
+                            <div class="line" style="color: var(--critical);"><span class="prompt">></span> ALERT: Brute Force from {{ ip }}</div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+        {% elif result.type == "packet" %}
+            <div class="data-header">
+                <h2 style="margin: 0; font-size: 1.2rem;">MODULE: PACKET_STREAM_INSPECTOR</h2>
+            </div>
+            <div class="terminal">
+                <div class="line" style="color: var(--neon-blue);">// Capturing Stream Integrity...</div>
+                {% for r in result.results %}
+                <div class="line">
+                    <span class="prompt">[{{ r.type }}]</span> 
+                    {{ r.src }} <span style="color: var(--neon-blue);">→</span> {{ r.dst }}
+                    <span style="display: block; font-size: 0.7rem; padding-left: 20px; color: var(--text-secondary);">RAW: {{ r.data }}</span>
+                </div>
+                {% endfor %}
+            </div>
+
+        {% elif result.type == "scan" %}
+            <div class="data-header">
+                <h2 style="margin: 0; font-size: 1.2rem;">MODULE: RECON_RECONNAISSANCE</h2>
+                <p style="font-size: 0.8rem; color: var(--text-secondary);">Target Assets Identified for {{ result.ip }}</p>
+            </div>
+            <div class="port-grid">
+                {% if result.open_ports %}
+                    {% for p in result.open_ports %}
+                        <div class="port-box">
+                            <span class="port-num">{{ p }}</span>
+                            <span class="port-label">OPEN_PORT</span>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p style="color: var(--critical);">Scanning Complete: No ingress points found.</p>
+                {% endif %}
+            </div>
+
+        {% elif result.type == "threat" %}
+            <div class="data-header">
+                <h2 style="margin: 0; font-size: 1.2rem;">MODULE: THREAT_INTEL_INGESTION</h2>
+            </div>
+            {% if result.alerts %}
+                <div style="background: rgba(255, 0, 60, 0.1); border: 1px solid var(--critical); padding: 15px; margin-bottom: 20px;">
+                    <span style="color: var(--critical); font-size: 0.75rem; font-weight: 700;">HIGH-CONFIDENCE IoC MATCHED:</span>
+                    <div style="margin-top: 10px;">
+                        {% for alert in result.alerts %}
+                            <span class="badge critical">{{ alert }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+            <div class="terminal">
+                {% for line in result.data %}
+                    <div class="line"><span class="prompt">#</span> {{ line }}</div>
+                {% endfor %}
+            </div>
+
+        {% elif result.type == "error" %}
+            <div style="border: 1px solid var(--critical); padding: 20px; text-align: center; color: var(--critical);">
+                <h2 style="margin: 0 0 10px 0;">EXECUTION_INTERRUPTED</h2>
+                <p style="font-family: 'Fira Code'; font-size: 0.8rem;">{{ result.message }}</p>
+            </div>
+        {% endif %}
+
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
